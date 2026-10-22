@@ -9,6 +9,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "CompetitionCatalog.Data", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CompetitionCatalogMini1111.Web", "CompetitionCatalogMini1111.Web\CompetitionCatalogMini1111.Web.csproj", "{CBABF720-41E0-468C-9A08-BB7241037BB8}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CompetitionCatalogMini1111.Data", "CompetitionCatalogMini1111.Data\CompetitionCatalogMini1111.Data.csproj", "{D34C4D04-5454-429E-987D-52310657F29E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -19,12 +21,17 @@ Global
 		{CBABF720-41E0-468C-9A08-BB7241037BB8}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CBABF720-41E0-468C-9A08-BB7241037BB8}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{CBABF720-41E0-468C-9A08-BB7241037BB8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D34C4D04-5454-429E-987D-52310657F29E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D34C4D04-5454-429E-987D-52310657F29E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D34C4D04-5454-429E-987D-52310657F29E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D34C4D04-5454-429E-987D-52310657F29E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{CBABF720-41E0-468C-9A08-BB7241037BB8} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{D34C4D04-5454-429E-987D-52310657F29E} = {C70790B0-2102-40AC-836C-1304F4272961}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {7BBD2525-FFE2-4C29-BC8F-FFDED34C0E93}
