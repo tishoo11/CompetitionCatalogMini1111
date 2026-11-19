@@ -1,4 +1,11 @@
+using CompetitionCatalogMini1111.Data;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
+
+// Регистрираме DbContext с connection string от appsettings.json
+builder.Services.AddDbContext<CompetitionDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
