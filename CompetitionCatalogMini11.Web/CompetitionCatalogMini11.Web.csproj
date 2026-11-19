@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\CompetitionCatalogMini1111.Data\CompetitionCatalogMini1111.Data.csproj" />
+    <ProjectReference Include="..\CompetitionCatalogMini1111.Services\CompetitionCatalogMini1111.Services.csproj" />
   </ItemGroup>
 
 </Project>

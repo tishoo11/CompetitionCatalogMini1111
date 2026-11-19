@@ -1,15 +1,13 @@
-﻿
+
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.36301.6
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "CompetitionCatalog.Data", "CompetitionCatalog.Data", "{C70790B0-2102-40AC-836C-1304F4272961}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CompetitionCatalogMini11.Web", "CompetitionCatalogMini11.Web\CompetitionCatalogMini11.Web.csproj", "{A2BEBC72-FB22-4EC1-8A8C-A5D63FD94354}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CompetitionCatalogMini1111.Data", "CompetitionCatalogMini1111.Data\CompetitionCatalogMini1111.Data.csproj", "{D34C4D04-5454-429E-987D-52310657F29E}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "CompetitionCatalogMini.Web", "CompetitionCatalogMini.Web", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CompetitionCatalogMini11.Web", "CompetitionCatalogMini11.Web\CompetitionCatalogMini11.Web.csproj", "{A2BEBC72-FB22-4EC1-8A8C-A5D63FD94354}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CompetitionCatalogMini1111.Services", "CompetitionCatalogMini1111.Services\CompetitionCatalogMini1111.Services.csproj", "{857145E1-E06C-4BD5-92FE-69D742C29190}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -17,21 +15,21 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{D34C4D04-5454-429E-987D-52310657F29E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{D34C4D04-5454-429E-987D-52310657F29E}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{D34C4D04-5454-429E-987D-52310657F29E}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{D34C4D04-5454-429E-987D-52310657F29E}.Release|Any CPU.Build.0 = Release|Any CPU
 		{A2BEBC72-FB22-4EC1-8A8C-A5D63FD94354}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{A2BEBC72-FB22-4EC1-8A8C-A5D63FD94354}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A2BEBC72-FB22-4EC1-8A8C-A5D63FD94354}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A2BEBC72-FB22-4EC1-8A8C-A5D63FD94354}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D34C4D04-5454-429E-987D-52310657F29E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D34C4D04-5454-429E-987D-52310657F29E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D34C4D04-5454-429E-987D-52310657F29E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D34C4D04-5454-429E-987D-52310657F29E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{857145E1-E06C-4BD5-92FE-69D742C29190}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{857145E1-E06C-4BD5-92FE-69D742C29190}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{857145E1-E06C-4BD5-92FE-69D742C29190}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{857145E1-E06C-4BD5-92FE-69D742C29190}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
-	EndGlobalSection
-	GlobalSection(NestedProjects) = preSolution
-		{D34C4D04-5454-429E-987D-52310657F29E} = {C70790B0-2102-40AC-836C-1304F4272961}
-		{A2BEBC72-FB22-4EC1-8A8C-A5D63FD94354} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {7BBD2525-FFE2-4C29-BC8F-FFDED34C0E93}
