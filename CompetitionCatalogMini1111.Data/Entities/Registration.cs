@@ -1,20 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace CompetitionCatalogMini.Data11.Entities
+namespace CompetitionCatalogMini1111.Data.Entities
 {
+    // Свързваща таблица: един участник може да участва в много състезания,
+    // а едно състезание има много участници.
     public class Registration
     {
-        public Guid RegistrationId { get; set; }
-        public DateTime RegistrationDate { get; set; }
-        public int? Score { get; set; } 
-        public int? Rank { get; set; }  
         public Guid CompetitionId { get; set; }
-        public Competition Competition { get; set; } = null!;
+
         public Guid ParticipantId { get; set; }
+
+        public DateTime RegistrationDate { get; set; }
+
+        public int? Score { get; set; }
+
+        public int? Rank { get; set; }
+
+        // Navigation properties
+        public Competition Competition { get; set; } = null!;
+
         public Participant Participant { get; set; } = null!;
     }
 }

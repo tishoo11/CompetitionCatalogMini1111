@@ -1,4 +1,4 @@
-﻿using CompetitionCatalogMini.Data11.Entities;
+using CompetitionCatalogMini1111.Data.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace CompetitionCatalogMini1111.Data
@@ -6,8 +6,11 @@ namespace CompetitionCatalogMini1111.Data
     public class CompetitionDbContext : DbContext
     {
         public CompetitionDbContext(DbContextOptions<CompetitionDbContext> options)
-            : base(options) { }
+            : base(options)
+        {
+        }
 
+        public DbSet<Subject> Subjects => Set<Subject>();
         public DbSet<Competition> Competitions => Set<Competition>();
         public DbSet<Participant> Participants => Set<Participant>();
         public DbSet<Registration> Registrations => Set<Registration>();
@@ -16,22 +19,44 @@ namespace CompetitionCatalogMini1111.Data
         {
             base.OnModelCreating(modelBuilder);
 
+            modelBuilder.Entity<Subject>(entity =>
+            {
+                entity.HasKey(s => s.SubjectId);
+
+                entity.Property(s => s.Name)
+                    .IsRequired()
+                    .HasMaxLength(100);
+
+                entity.HasIndex(s => s.Name).IsUnique();
+            });
+
             modelBuilder.Entity<Competition>(entity =>
             {
                 entity.HasKey(c => c.CompetitionId);
 
-                entity.Property(c => c.Title)
+                entity.Property(c => c.Name)
                     .IsRequired()
                     .HasMaxLength(200);
+
+                entity.Property(c => c.Date)
+                    .IsRequired()
+                    .HasColumnType("date");
+
+                entity.Property(c => c.Location)
+                    .IsRequired()
+                    .HasMaxLength(150);
 
                 entity.Property(c => c.Description)
                     .HasMaxLength(1000);
 
-                entity.Property(c => c.StartDate)
-                    .IsRequired();
+                // Индекс за по-бързо търсене по име
+                entity.HasIndex(c => c.Name);
 
-                entity.Property(c => c.EndDate)
-                    .IsRequired();
+                // One Subject has many Competitions
+                entity.HasOne(c => c.Subject)
+                    .WithMany(s => s.Competitions)
+                    .HasForeignKey(c => c.SubjectId)
+                    .OnDelete(DeleteBehavior.SetNull);
             });
 
             modelBuilder.Entity<Participant>(entity =>
@@ -46,36 +71,28 @@ namespace CompetitionCatalogMini1111.Data
                     .IsRequired()
                     .HasMaxLength(100);
 
-                // Unique index for Email
-                entity.HasIndex(p => p.Email)
-                    .IsUnique();
+                entity.HasIndex(p => p.Email).IsUnique();
 
-                entity.Property(p => p.SchoolOrOrganization)
+                entity.Property(p => p.School)
                     .HasMaxLength(150);
             });
 
             modelBuilder.Entity<Registration>(entity =>
             {
-                entity.HasKey(r => r.RegistrationId);
+                // Съставен първичен ключ – един участник се записва само веднъж за дадено състезание
+                entity.HasKey(r => new { r.CompetitionId, r.ParticipantId });
 
-                entity.Property(r => r.RegistrationDate)
-                    .IsRequired();
-
-                entity.Property(r => r.Score)
-                    .IsRequired(false);
-
-                entity.Property(r => r.Rank)
-                    .IsRequired(false);
-
+                // One Competition has many Registrations
                 entity.HasOne(r => r.Competition)
                     .WithMany(c => c.Registrations)
                     .HasForeignKey(r => r.CompetitionId)
-                    .OnDelete(DeleteBehavior.Restrict);
+                    .OnDelete(DeleteBehavior.Cascade);
 
+                // One Participant has many Registrations
                 entity.HasOne(r => r.Participant)
                     .WithMany(p => p.Registrations)
                     .HasForeignKey(r => r.ParticipantId)
-                    .OnDelete(DeleteBehavior.Restrict);
+                    .OnDelete(DeleteBehavior.Cascade);
             });
         }
     }
