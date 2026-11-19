@@ -6,5 +6,7 @@ namespace CompetitionCatalogMini1111.Services.Contracts
     {
         // search – търсене по име; subjectId – филтър по учебен предмет
         Task<List<CompetitionListDto>> GetAll(string? search, Guid? subjectId);
+
+        Task Create(CreateCompetitionDto dto);
     }
 }

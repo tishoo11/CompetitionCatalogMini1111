@@ -1,4 +1,5 @@
 using CompetitionCatalogMini1111.Data;
+using CompetitionCatalogMini1111.Data.Entities;
 using CompetitionCatalogMini1111.Services.Contracts;
 using CompetitionCatalogMini1111.Services.DTOs.Competitions;
 using Microsoft.EntityFrameworkCore;
@@ -44,6 +45,22 @@ namespace CompetitionCatalogMini1111.Services
                     Description = c.Description
                 })
                 .ToListAsync();
+        }
+
+        public async Task Create(CreateCompetitionDto dto)
+        {
+            var competition = new Competition
+            {
+                CompetitionId = Guid.NewGuid(),
+                Name = dto.Name.Trim(),
+                SubjectId = dto.SubjectId,
+                Date = dto.Date.Date,
+                Location = dto.Location.Trim(),
+                Description = string.IsNullOrWhiteSpace(dto.Description) ? null : dto.Description.Trim()
+            };
+
+            _db.Competitions.Add(competition);
+            await _db.SaveChangesAsync();
         }
     }
 }
