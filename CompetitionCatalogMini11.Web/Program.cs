@@ -1,4 +1,6 @@
 using CompetitionCatalogMini1111.Data;
+using CompetitionCatalogMini1111.Services;
+using CompetitionCatalogMini1111.Services.Contracts;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,6 +11,10 @@ builder.Services.AddDbContext<CompetitionDbContext>(options =>
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// Регистрираме сървисите
+builder.Services.AddScoped<ISubjectService, SubjectService>();
+builder.Services.AddScoped<ICompetitionService, CompetitionService>();
 
 var app = builder.Build();
 
