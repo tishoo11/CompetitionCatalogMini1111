@@ -1,8 +1,13 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Начало";
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="display-4">Каталог на състезания</h1>
+    <p class="lead">
+        Всички ученически състезания и олимпиади на едно място –
+        търсете по име и филтрирайте по учебен предмет.
+    </p>
+    <a asp-controller="Competitions" asp-action="Index" class="btn btn-primary btn-lg me-2">Към състезанията</a>
+    <a asp-controller="Competitions" asp-action="Create" class="btn btn-outline-primary btn-lg">Добави състезание</a>
 </div>
