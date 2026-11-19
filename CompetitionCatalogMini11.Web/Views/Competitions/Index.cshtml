@@ -1,0 +1,66 @@
+@model CompetitionsIndexViewModel
+@{
+    ViewData["Title"] = "Състезания";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Каталог на състезания</h1>
+    <a asp-controller="Competitions" asp-action="Create" class="btn btn-primary">
+        Добави състезание
+    </a>
+</div>
+
+<form method="get" asp-controller="Competitions" asp-action="Index" class="row g-2 mb-4">
+    <div class="col-md-5">
+        <input asp-for="Search" class="form-control" placeholder="Търсене по име..." />
+    </div>
+    <div class="col-md-4">
+        <select asp-for="SubjectId" asp-items="Model.Subjects" class="form-select">
+            <option value="">Всички предмети</option>
+        </select>
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-outline-primary">Търси</button>
+        <a asp-controller="Competitions" asp-action="Index" class="btn btn-outline-secondary">Изчисти</a>
+    </div>
+</form>
+
+@if (!Model.Competitions.Any())
+{
+    if (Model.HasFilters)
+    {
+        <p>Няма състезания, които отговарят на търсенето.</p>
+    }
+    else
+    {
+        <p>Все още няма добавени състезания.</p>
+    }
+}
+else
+{
+    <p class="text-muted">Намерени състезания: @Model.Competitions.Count</p>
+
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Име</th>
+                <th>Учебен предмет</th>
+                <th>Дата</th>
+                <th>Място</th>
+                <th>Описание</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var competition in Model.Competitions)
+            {
+                <tr>
+                    <td>@competition.Name</td>
+                    <td>@(competition.SubjectName ?? "—")</td>
+                    <td>@competition.Date.ToString("dd.MM.yyyy")</td>
+                    <td>@competition.Location</td>
+                    <td>@(competition.Description ?? "—")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
