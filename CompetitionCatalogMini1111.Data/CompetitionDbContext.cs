@@ -49,10 +49,8 @@ namespace CompetitionCatalogMini1111.Data
                 entity.Property(c => c.Description)
                     .HasMaxLength(1000);
 
-                // Индекс за по-бързо търсене по име
                 entity.HasIndex(c => c.Name);
 
-                // One Subject has many Competitions
                 entity.HasOne(c => c.Subject)
                     .WithMany(s => s.Competitions)
                     .HasForeignKey(c => c.SubjectId)
@@ -79,16 +77,13 @@ namespace CompetitionCatalogMini1111.Data
 
             modelBuilder.Entity<Registration>(entity =>
             {
-                // Съставен първичен ключ – един участник се записва само веднъж за дадено състезание
                 entity.HasKey(r => new { r.CompetitionId, r.ParticipantId });
 
-                // One Competition has many Registrations
                 entity.HasOne(r => r.Competition)
                     .WithMany(c => c.Registrations)
                     .HasForeignKey(r => r.CompetitionId)
                     .OnDelete(DeleteBehavior.Cascade);
 
-                // One Participant has many Registrations
                 entity.HasOne(r => r.Participant)
                     .WithMany(p => p.Registrations)
                     .HasForeignKey(r => r.ParticipantId)

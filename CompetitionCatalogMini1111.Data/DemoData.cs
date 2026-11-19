@@ -8,7 +8,6 @@ namespace CompetitionCatalogMini1111.Data
         {
             SeedSubjects(db);
 
-            // Ако вече има състезания или участници, не добавяме нищо повторно
             if (db.Competitions.Any() || db.Participants.Any())
             {
                 return;

@@ -1,7 +1,5 @@
 namespace CompetitionCatalogMini1111.Data.Entities
 {
-    // Свързваща таблица: един участник може да участва в много състезания,
-    // а едно състезание има много участници.
     public class Registration
     {
         public Guid CompetitionId { get; set; }

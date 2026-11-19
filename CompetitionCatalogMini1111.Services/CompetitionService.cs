@@ -26,7 +26,6 @@ namespace CompetitionCatalogMini1111.Services
                 query = query.Where(c => c.Name.Contains(term));
             }
 
-            // Филтриране по учебен предмет
             if (subjectId.HasValue)
             {
                 query = query.Where(c => c.SubjectId == subjectId.Value);

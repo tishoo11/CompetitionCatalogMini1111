@@ -10,7 +10,6 @@ namespace CompetitionCatalogMini1111.Data.Entities
 
         public string? School { get; set; }
 
-        // Navigation properties
         public ICollection<Registration> Registrations { get; set; } = new List<Registration>();
     }
 }

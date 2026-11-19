@@ -17,7 +17,6 @@ namespace CompetitionCatalogMini11.Web.Controllers
             _subjectService = subjectService;
         }
 
-        // GET: /Competitions?search=...&subjectId=...
         public async Task<IActionResult> Index(string? search, Guid? subjectId)
         {
             var model = new CompetitionsIndexViewModel
@@ -31,7 +30,6 @@ namespace CompetitionCatalogMini11.Web.Controllers
             return View(model);
         }
 
-        // GET: /Competitions/Create
         [HttpGet]
         public async Task<IActionResult> Create()
         {
@@ -44,7 +42,6 @@ namespace CompetitionCatalogMini11.Web.Controllers
             return View(model);
         }
 
-        // POST: /Competitions/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CreateCompetitionViewModel model)
