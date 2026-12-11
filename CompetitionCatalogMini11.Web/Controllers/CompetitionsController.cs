@@ -51,12 +51,10 @@ namespace CompetitionCatalogMini11.Web.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CreateCompetitionViewModel model)
         {
             if (!ModelState.IsValid)
             {
-                // При грешка показваме формата отново, със съобщенията за грешки
                 model.Subjects = await GetSubjectOptions();
                 return View(model);
             }

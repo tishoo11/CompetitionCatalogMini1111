@@ -1,6 +1,7 @@
 using CompetitionCatalogMini1111.Data;
 using CompetitionCatalogMini1111.Services;
 using CompetitionCatalogMini1111.Services.Contracts;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,8 +10,11 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<CompetitionDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// Add services to the container.
-builder.Services.AddControllersWithViews();
+// Глобална antiforgery защита за всички POST заявки
+builder.Services.AddControllersWithViews(options =>
+{
+    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+});
 
 // AutoMapper открива профилите в Web проекта (Mappings/WebProfile)
 builder.Services.AddAutoMapper(cfg => { }, typeof(Program));
