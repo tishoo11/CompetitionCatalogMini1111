@@ -1,9 +1,11 @@
 using CompetitionCatalogMini1111.Data.Entities;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace CompetitionCatalogMini1111.Data
 {
-    public class CompetitionDbContext : DbContext
+    // IdentityDbContext добавя таблиците за потребители и роли
+    public class CompetitionDbContext : IdentityDbContext<ApplicationUser>
     {
         public CompetitionDbContext(DbContextOptions<CompetitionDbContext> options)
             : base(options)
