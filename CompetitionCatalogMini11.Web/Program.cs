@@ -1,3 +1,4 @@
+using CompetitionCatalogMini11.Web.Infrastructure;
 using CompetitionCatalogMini1111.Data;
 using CompetitionCatalogMini1111.Data.Entities;
 using CompetitionCatalogMini1111.Services;
@@ -41,6 +42,12 @@ builder.Services.AddScoped<ICompetitionService, CompetitionService>();
 
 var app = builder.Build();
 
+// Създаваме ролите, ако ги няма
+using (var roleScope = app.Services.CreateScope())
+{
+    await IdentitySeeder.SeedRolesAsync(roleScope.ServiceProvider);
+}
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
@@ -50,11 +57,12 @@ if (!app.Environment.IsDevelopment())
 }
 else
 {
-    // Добавяме демо данни само в режим Development
+    // Добавяме демо данни и демо организатор само в режим Development
     using var scope = app.Services.CreateScope();
     var db = scope.ServiceProvider.GetRequiredService<CompetitionDbContext>();
 
     DemoData.Seed(db);
+    await IdentitySeeder.SeedDemoOrganizerAsync(scope.ServiceProvider);
 }
 
 app.UseHttpsRedirection();
