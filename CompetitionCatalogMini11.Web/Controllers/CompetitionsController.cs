@@ -1,12 +1,16 @@
 using AutoMapper;
+using CompetitionCatalogMini11.Web.Infrastructure;
+using CompetitionCatalogMini11.Web.ViewModels.Competitions;
 using CompetitionCatalogMini1111.Services.Contracts;
 using CompetitionCatalogMini1111.Services.DTOs.Competitions;
-using CompetitionCatalogMini11.Web.ViewModels.Competitions;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace CompetitionCatalogMini11.Web.Controllers
 {
+    // Само организатор може да добавя, редактира и изтрива състезания
+    [Authorize(Roles = AppRoles.Organizer)]
     public class CompetitionsController : Controller
     {
         private const string DuplicateMessage = "Вече има състезание с това име на тази дата.";
@@ -25,6 +29,9 @@ namespace CompetitionCatalogMini11.Web.Controllers
             _mapper = mapper;
         }
 
+        // Каталогът е достъпен за всички, включително без вход
+        [HttpGet]
+        [AllowAnonymous]
         public async Task<IActionResult> Index(string? search, Guid? subjectId)
         {
             var model = new CompetitionsIndexViewModel
