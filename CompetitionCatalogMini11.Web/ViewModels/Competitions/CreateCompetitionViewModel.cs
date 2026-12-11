@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using CompetitionCatalogMini11.Web.Validation.CompetitionValidations;
 
 namespace CompetitionCatalogMini11.Web.ViewModels.Competitions
 {
@@ -17,6 +18,7 @@ namespace CompetitionCatalogMini11.Web.ViewModels.Competitions
         [Display(Name = "Дата")]
         [Required(ErrorMessage = "Датата е задължителна.")]
         [DataType(DataType.Date)]
+        [CompetitionDate(2000, 2)]
         public DateTime? Date { get; set; }
 
         [Display(Name = "Място")]
