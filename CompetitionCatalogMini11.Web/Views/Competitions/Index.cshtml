@@ -63,6 +63,11 @@ else
                     <td class="text-nowrap">
                         <a asp-controller="Competitions" asp-action="Edit" asp-route-id="@competition.CompetitionId"
                            class="btn btn-sm btn-outline-primary">Редактирай</a>
+                        <form asp-controller="Competitions" asp-action="Delete" asp-route-id="@competition.CompetitionId"
+                              method="post" class="d-inline"
+                              onsubmit="return confirm('Сигурни ли сте, че искате да изтриете това състезание?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Изтрий</button>
+                        </form>
                     </td>
                 </tr>
             }

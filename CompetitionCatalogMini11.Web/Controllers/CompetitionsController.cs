@@ -117,6 +117,18 @@ namespace CompetitionCatalogMini11.Web.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        // Изтриването е само с POST (с antiforgery token), никога с GET
+        [HttpPost]
+        public async Task<IActionResult> Delete(Guid id)
+        {
+            if (!await _competitionService.DeleteAsync(id))
+            {
+                return NotFound();
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
         private async Task<List<SelectListItem>> GetSubjectOptions()
         {
             var subjects = await _subjectService.GetAllAsync();
