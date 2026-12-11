@@ -74,6 +74,49 @@ namespace CompetitionCatalogMini11.Web.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [HttpGet]
+        public async Task<IActionResult> Edit(Guid id)
+        {
+            var dto = await _competitionService.GetForEditAsync(id);
+
+            if (dto is null)
+            {
+                return NotFound();
+            }
+
+            var model = _mapper.Map<EditCompetitionViewModel>(dto);
+            model.CompetitionId = id;
+            model.Subjects = await GetSubjectOptions();
+
+            return View(model);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit(Guid id, EditCompetitionViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                model.Subjects = await GetSubjectOptions();
+                return View(model);
+            }
+
+            if (await _competitionService.ExistsAsync(model.Name, model.Date!.Value, id))
+            {
+                ModelState.AddModelError(string.Empty, DuplicateMessage);
+                model.Subjects = await GetSubjectOptions();
+                return View(model);
+            }
+
+            var dto = _mapper.Map<EditCompetitionDto>(model);
+
+            if (!await _competitionService.UpdateAsync(id, dto))
+            {
+                return NotFound();
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
         private async Task<List<SelectListItem>> GetSubjectOptions()
         {
             var subjects = await _subjectService.GetAllAsync();

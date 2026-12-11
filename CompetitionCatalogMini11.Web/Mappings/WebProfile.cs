@@ -12,6 +12,11 @@ namespace CompetitionCatalogMini11.Web.Mappings
             CreateMap<CreateCompetitionDto, CreateCompetitionViewModel>()
                 .ForMember(dest => dest.Subjects, opt => opt.Ignore())
                 .ReverseMap();
+
+            CreateMap<EditCompetitionDto, EditCompetitionViewModel>()
+                .ForMember(dest => dest.CompetitionId, opt => opt.Ignore())
+                .ForMember(dest => dest.Subjects, opt => opt.Ignore())
+                .ReverseMap();
         }
     }
 }
