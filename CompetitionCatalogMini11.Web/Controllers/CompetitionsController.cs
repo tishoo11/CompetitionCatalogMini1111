@@ -8,6 +8,8 @@ namespace CompetitionCatalogMini11.Web.Controllers
 {
     public class CompetitionsController : Controller
     {
+        private const string DuplicateMessage = "Вече има състезание с това име на тази дата.";
+
         private readonly ICompetitionService _competitionService;
         private readonly ISubjectService _subjectService;
 
@@ -49,6 +51,14 @@ namespace CompetitionCatalogMini11.Web.Controllers
             if (!ModelState.IsValid)
             {
                 // При грешка показваме формата отново, със съобщенията за грешки
+                model.Subjects = await GetSubjectOptions();
+                return View(model);
+            }
+
+            // Проверка чрез сервиза: няма ли вече същото състезание
+            if (await _competitionService.ExistsAsync(model.Name, model.Date!.Value))
+            {
+                ModelState.AddModelError(string.Empty, DuplicateMessage);
                 model.Subjects = await GetSubjectOptions();
                 return View(model);
             }
