@@ -1,6 +1,8 @@
 using CompetitionCatalogMini1111.Data;
+using CompetitionCatalogMini1111.Data.Entities;
 using CompetitionCatalogMini1111.Services;
 using CompetitionCatalogMini1111.Services.Contracts;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,11 +12,25 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<CompetitionDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+// ASP.NET Core Identity: потребители, вход, регистрация и роли
+builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
+{
+    options.SignIn.RequireConfirmedAccount = false;
+    options.Password.RequireNonAlphanumeric = false;
+    options.Password.RequireUppercase = false;
+    options.Password.RequiredUniqueChars = 0;
+})
+    .AddRoles<IdentityRole>()
+    .AddEntityFrameworkStores<CompetitionDbContext>();
+
 // Глобална antiforgery защита за всички POST заявки
 builder.Services.AddControllersWithViews(options =>
 {
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
 });
+
+// Razor Pages са нужни за страниците на Identity (вход, регистрация)
+builder.Services.AddRazorPages();
 
 // AutoMapper открива профилите в Web проекта (Mappings/WebProfile)
 builder.Services.AddAutoMapper(cfg => { }, typeof(Program));
@@ -46,10 +62,12 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
+app.MapRazorPages();
 
 app.Run();
