@@ -1,18 +1,27 @@
 # CompetitionCatalogMini – Каталог на състезания
 
-Учебен проект по Интернет програмиране, разработен с ASP.NET Core MVC, Entity Framework Core и SQL Server. Приложението съхранява ученически състезания и олимпиади. За всяко състезание пазим име, учебен предмет, дата, място и описание. Името, датата и мястото са задължителни.
+Уеб приложение с ASP.NET Core MVC, Entity Framework Core, SQL Server и ASP.NET Core Identity. Съхранява ученически състезания и олимпиади. За всяко състезание пазим име, учебен предмет, дата, място и описание. Името, датата и мястото са задължителни.
 
 ## Функционалност
 
-- Списък с всички състезания, подредени по дата.
-- Търсене по име (частично съвпадение).
-- Филтриране по учебен предмет.
+- Каталог със състезанията, подреден по дата, достъпен за всички посетители.
+- Търсене по име (частично съвпадение) и филтриране по учебен предмет.
 - Добавяне, редактиране и изтриване на състезания (само за организатори).
-- Валидация с атрибути, собствен атрибут `CompetitionDate` и проверка за дублиране чрез сервиза.
-- Преобразуване между ViewModel и DTO с AutoMapper.
-- Antiforgery защита на всички POST заявки.
-- Регистрация и вход с ASP.NET Core Identity, роли `Organizer` и `Student`.
+- Регистрация, вход и изход на потребители.
 - Демо данни и демо организатор при стартиране в режим Development.
+
+## Потребители и роли
+
+| Роля | Какво може |
+| --- | --- |
+| Посетител (без вход) | Разглежда каталога, търси и филтрира. |
+| `Student` | Същото като посетител. Получава се автоматично при регистрация. |
+| `Organizer` | Добавя, редактира и изтрива състезания. |
+
+Ролите се създават автоматично при стартиране. В режим Development се създава и демо организатор:
+
+- имейл: `organizer@example.com`
+- парола: `organizer123`
 
 ## Модели / ентитита
 
@@ -28,14 +37,15 @@
 
 - Един `Subject` има много `Competition` (при изтриване на предмета полето става `NULL`).
 - `Competition` и `Participant` са свързани „много към много“ чрез `Registration`.
+- `CompetitionDbContext` наследява `IdentityDbContext<ApplicationUser>`, затова таблиците за потребители и роли са в същата база.
 
 ## Архитектура
 
 ```mermaid
 flowchart TD
-    W["CompetitionCatalogMini11.Web — контролери, ViewModel-и и Razor изгледи"]
+    W["CompetitionCatalogMini11.Web — контролери, ViewModel-и, Razor изгледи, Identity, AutoMapper"]
     S["CompetitionCatalogMini1111.Services — интерфейси, сървиси и DTO-та"]
-    D["CompetitionCatalogMini1111.Data — ентитита, CompetitionDbContext и миграции"]
+    D["CompetitionCatalogMini1111.Data — ентитита, CompetitionDbContext, миграции и демо данни"]
     W --> S
     S --> D
     W --> D
@@ -43,36 +53,33 @@ flowchart TD
 
 | Проект | Зависи от | Предназначение |
 | --- | --- | --- |
-| `CompetitionCatalogMini11.Web` | Services, Data | Контролерите извикват сървисите; в `Program.cs` се регистрира `CompetitionDbContext`. |
+| `CompetitionCatalogMini11.Web` | Services, Data | Контролери, ViewModel-и, изгледи, валидация, профил на AutoMapper, настройка на Identity и ролите. |
 | `CompetitionCatalogMini1111.Services` | Data | `CompetitionService` и `SubjectService` работят с базата и връщат DTO-та. |
 | `CompetitionCatalogMini1111.Data` | — | Ентитита, Fluent API конфигурация, миграции и демо данни. |
 
+Правила между слоевете:
+
+- **ViewModel** описва формата в Web, **DTO** пренася данните към сервиза, а **ентитито** описва записа в базата.
+- Сервизният слой не познава ViewModel-ите; достъпът до базата е само в сервизите.
+- AutoMapper (`Web/Mappings/WebProfile`) преобразува ViewModel ⇄ DTO.
+
+## Валидация и сигурност
+
+- Атрибути във ViewModel-ите: `Required`, `StringLength`, `Display`.
+- Собствен атрибут `CompetitionDate` (`Web/Validation/CompetitionValidations`): датата трябва да е от 2000 г. до 2 години напред от днес.
+- Проверка чрез сервиза (`ExistsAsync`): не може да има две състезания с едно и също име на една и съща дата. Грешката се показва във формата чрез `ModelState`.
+- Глобален филтър `AutoValidateAntiforgeryTokenAttribute`: всяка POST заявка без валиден antiforgery token връща HTTP 400 и не записва нищо.
+- Изтриването става само с POST заявка и потвърждение в браузъра.
+- `CompetitionsController` е достъпен само за роля `Organizer`, а списъкът (`Index`) е отворен за всички (`[AllowAnonymous]`).
+
 ## Стартиране
 
-1. Проверете connection string-а в `CompetitionCatalogMini11.Web/appsettings.json` (по подразбиране `.\SQLEXPRESS`).
-2. В Package Manager Console изберете **Default project: CompetitionCatalogMini1111.Data** и стартиращ проект **CompetitionCatalogMini11.Web**.
-3. Изпълнете `Update-Database`.
-4. Стартирайте уеб проекта и отворете **Състезания** от менюто.
-5. За управление на състезанията влезте с демо организатора: `organizer@example.com` / `organizer123` (създава се автоматично в режим Development).
+1. Проверете connection string-а в `CompetitionCatalogMini11.Web/appsettings.json` (по подразбиране `.\SQLEXPRESS`; за LocalDB: `(localdb)\MSSQLLocalDB`).
+2. В Package Manager Console изпълнете:
 
-## Етап 6. Създаване на записи с DTO и ViewModel, валидация и AutoMapper
+   ```powershell
+   Update-Database -Project CompetitionCatalogMini1111.Data -StartupProject CompetitionCatalogMini11.Web
+   ```
 
-- `CreateCompetitionViewModel` описва формата, а `CreateCompetitionDto` пренася данните към `CompetitionService`.
-- Задължителни са името, датата и мястото (`Required`); дължините се ограничават със `StringLength`.
-- Собственият атрибут `CompetitionDate` (`Web/Validation/CompetitionValidations`) приема дата от 2000 г. до 2 години напред от днешния ден.
-- Сервизът предоставя `ExistsAsync`: ако вече има състезание със същото име на същата дата, контролерът добавя грешка в `ModelState` и показва формата отново.
-- AutoMapper (`Web/Mappings/WebProfile`) преобразува ViewModel ⇄ DTO.
-- Глобалният филтър `AutoValidateAntiforgeryTokenAttribute` в `Program.cs` проверява antiforgery token-а на всяка POST заявка. Заявка без token или с невалиден token връща HTTP 400 и не записва нищо.
-
-## Етап 7. Редактиране и изтриване
-
-- `EditCompetitionViewModel` и `EditCompetitionDto` за формата за редактиране; сервизът има `GetForEditAsync`, `UpdateAsync` и `DeleteAsync`.
-- Изтриването става само с POST заявка (с antiforgery token) и потвърждение в браузъра.
-
-## Етап 8. Автентикация и авторизация с ASP.NET Core Identity
-
-- `ApplicationUser` наследява `IdentityUser`, а `CompetitionDbContext` наследява `IdentityDbContext<ApplicationUser>`.
-- Регистрацията пази трите имена на потребителя и му дава роля `Student`.
-- Ролите `Organizer` и `Student` се създават при стартиране (`Infrastructure/IdentitySeeder`).
-- `CompetitionsController` е достъпен само за роля `Organizer`; списъкът (`Index`) е достъпен за всички (`[AllowAnonymous]`).
-- Бутоните за добавяне, редактиране и изтриване се показват само на организатори.
+3. Стартирайте `CompetitionCatalogMini11.Web` и отворете **Състезания** от менюто.
+4. За управление на състезанията влезте с демо организатора.
