@@ -14,7 +14,7 @@ namespace CompetitionCatalogMini1111.Services
             _db = context;
         }
 
-        public Task<List<SubjectDto>> GetAll()
+        public Task<List<SubjectDto>> GetAllAsync()
         {
             return _db.Subjects
                 .OrderBy(s => s.Name)

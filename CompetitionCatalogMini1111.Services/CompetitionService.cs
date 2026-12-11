@@ -15,7 +15,7 @@ namespace CompetitionCatalogMini1111.Services
             _db = context;
         }
 
-        public async Task<List<CompetitionListDto>> GetAll(string? search, Guid? subjectId)
+        public async Task<List<CompetitionListDto>> GetAllAsync(string? search, Guid? subjectId)
         {
             var query = _db.Competitions.AsQueryable();
 
@@ -46,7 +46,7 @@ namespace CompetitionCatalogMini1111.Services
                 .ToListAsync();
         }
 
-        public async Task Create(CreateCompetitionDto dto)
+        public async Task CreateAsync(CreateCompetitionDto dto)
         {
             var competition = new Competition
             {
@@ -60,6 +60,67 @@ namespace CompetitionCatalogMini1111.Services
 
             _db.Competitions.Add(competition);
             await _db.SaveChangesAsync();
+        }
+
+        public Task<bool> ExistsAsync(string name, DateTime date, Guid? excludeId = null)
+        {
+            var trimmedName = name.Trim();
+            var day = date.Date;
+
+            return _db.Competitions.AnyAsync(c =>
+                c.Name == trimmedName &&
+                c.Date == day &&
+                (!excludeId.HasValue || c.CompetitionId != excludeId.Value));
+        }
+
+        public Task<EditCompetitionDto?> GetForEditAsync(Guid id)
+        {
+            return _db.Competitions
+                .Where(c => c.CompetitionId == id)
+                .Select(c => new EditCompetitionDto
+                {
+                    Name = c.Name,
+                    SubjectId = c.SubjectId,
+                    Date = c.Date,
+                    Location = c.Location,
+                    Description = c.Description
+                })
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task<bool> UpdateAsync(Guid id, EditCompetitionDto dto)
+        {
+            var competition = await _db.Competitions
+                .FirstOrDefaultAsync(c => c.CompetitionId == id);
+
+            if (competition is null)
+            {
+                return false;
+            }
+
+            competition.Name = dto.Name.Trim();
+            competition.SubjectId = dto.SubjectId;
+            competition.Date = dto.Date.Date;
+            competition.Location = dto.Location.Trim();
+            competition.Description = string.IsNullOrWhiteSpace(dto.Description) ? null : dto.Description.Trim();
+
+            await _db.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<bool> DeleteAsync(Guid id)
+        {
+            var competition = await _db.Competitions
+                .FirstOrDefaultAsync(c => c.CompetitionId == id);
+
+            if (competition is null)
+            {
+                return false;
+            }
+
+            _db.Competitions.Remove(competition);
+            await _db.SaveChangesAsync();
+            return true;
         }
     }
 }

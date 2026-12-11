@@ -23,7 +23,7 @@ namespace CompetitionCatalogMini11.Web.Controllers
             {
                 Search = search,
                 SubjectId = subjectId,
-                Competitions = await _competitionService.GetAll(search, subjectId),
+                Competitions = await _competitionService.GetAllAsync(search, subjectId),
                 Subjects = await GetSubjectOptions()
             };
 
@@ -62,14 +62,14 @@ namespace CompetitionCatalogMini11.Web.Controllers
                 Description = model.Description
             };
 
-            await _competitionService.Create(dto);
+            await _competitionService.CreateAsync(dto);
 
             return RedirectToAction(nameof(Index));
         }
 
         private async Task<List<SelectListItem>> GetSubjectOptions()
         {
-            var subjects = await _subjectService.GetAll();
+            var subjects = await _subjectService.GetAllAsync();
 
             return subjects
                 .Select(s => new SelectListItem(s.Name, s.SubjectId.ToString()))

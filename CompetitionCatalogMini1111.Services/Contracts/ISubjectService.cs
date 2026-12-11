@@ -4,6 +4,6 @@ namespace CompetitionCatalogMini1111.Services.Contracts
 {
     public interface ISubjectService
     {
-        Task<List<SubjectDto>> GetAll();
+        Task<List<SubjectDto>> GetAllAsync();
     }
 }
