@@ -1,3 +1,4 @@
+using AutoMapper;
 using CompetitionCatalogMini1111.Services.Contracts;
 using CompetitionCatalogMini1111.Services.DTOs.Competitions;
 using CompetitionCatalogMini11.Web.ViewModels.Competitions;
@@ -12,11 +13,16 @@ namespace CompetitionCatalogMini11.Web.Controllers
 
         private readonly ICompetitionService _competitionService;
         private readonly ISubjectService _subjectService;
+        private readonly IMapper _mapper;
 
-        public CompetitionsController(ICompetitionService competitionService, ISubjectService subjectService)
+        public CompetitionsController(
+            ICompetitionService competitionService,
+            ISubjectService subjectService,
+            IMapper mapper)
         {
             _competitionService = competitionService;
             _subjectService = subjectService;
+            _mapper = mapper;
         }
 
         public async Task<IActionResult> Index(string? search, Guid? subjectId)
@@ -63,14 +69,7 @@ namespace CompetitionCatalogMini11.Web.Controllers
                 return View(model);
             }
 
-            var dto = new CreateCompetitionDto
-            {
-                Name = model.Name,
-                SubjectId = model.SubjectId,
-                Date = model.Date!.Value,
-                Location = model.Location,
-                Description = model.Description
-            };
+            var dto = _mapper.Map<CreateCompetitionDto>(model);
 
             await _competitionService.CreateAsync(dto);
 

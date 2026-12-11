@@ -12,6 +12,9 @@ builder.Services.AddDbContext<CompetitionDbContext>(options =>
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+// AutoMapper открива профилите в Web проекта (Mappings/WebProfile)
+builder.Services.AddAutoMapper(cfg => { }, typeof(Program));
+
 // Регистрираме сървисите
 builder.Services.AddScoped<ISubjectService, SubjectService>();
 builder.Services.AddScoped<ICompetitionService, CompetitionService>();
